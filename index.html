@@ -280,6 +280,7 @@ try {
     padding: 0.85rem 1.05rem; background: var(--bg-elev); border: 1px solid var(--border);
     border-radius: var(--radius-md); margin-block: 1rem 1.15rem; box-shadow: var(--shadow-sm);
   }
+  .filter-bar[hidden] { display: none; }
   .filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.42rem; }
   .filter-group label { font-size: 0.86rem; font-weight: 700; color: var(--text-muted); }
   .filter-group select { padding: 0.42rem 0.72rem; border-radius: 10px; border: 1.5px solid var(--border-strong); background: var(--bg-soft); font-size: 0.9rem; font-weight: 700; }
@@ -547,6 +548,56 @@ try {
   .quiz-feedback { padding: 1rem 1.15rem; border-radius: var(--radius-md); border: 1.5px solid var(--border-strong); background: var(--bg-soft); font-size: 0.96rem; line-height: 1.55; }
   .quiz-feedback.is-ok { background: var(--ok-bg); border-color: var(--ok-border); }
   .quiz-feedback.is-bad { background: var(--bad-bg); border-color: var(--bad-border); }
+  .quiz-mode-bar { display: flex; flex-wrap: wrap; gap: 0.48rem; padding-block-end: 0.9rem; border-block-end: 1px solid var(--border); }
+  .quiz-mode-btn { min-block-size: 40px; padding: 0.46rem 0.95rem; border-radius: 999px; border: 1.5px solid var(--border-strong); background: var(--bg-soft); color: var(--text); font-size: 0.92rem; font-weight: 800; }
+  .quiz-mode-btn:hover { background: var(--bg-tint); }
+  .quiz-mode-btn[aria-pressed="true"] { background: var(--brand-solid); color: var(--brand-solid-text); border-color: var(--brand-solid); }
+  .btn-challenge {
+    background: linear-gradient(135deg, #16a34a, #059669); color: #ffffff;
+    border: 1.5px solid transparent; border-radius: 999px; padding: 0.42rem 0.92rem;
+    font-size: 0.88rem; font-weight: 800; display: inline-flex; align-items: center; gap: 0.35rem;
+    box-shadow: 0 4px 12px rgba(5,150,105,0.28);
+  }
+  .btn-challenge:hover { filter: brightness(1.07); }
+  .sprint-wrap { display: flex; flex-direction: column; gap: 0.9rem; }
+  .sprint-meta { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.9rem; font-weight: 800; color: var(--text-muted); }
+  .sprint-bar { block-size: 9px; border-radius: 999px; background: var(--bg-tint); overflow: hidden; }
+  .sprint-bar > span { display: block; block-size: 100%; border-radius: 999px; background: linear-gradient(90deg, #4f46e5, #10b981); transition: inline-size 0.25s ease; }
+  .sprint-card {
+    position: relative; touch-action: pan-y; user-select: none;
+    background: var(--bg-soft); border: 2px solid var(--border-strong); border-radius: var(--radius-lg);
+    padding: 1.25rem; display: flex; flex-direction: column; gap: 0.85rem;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  .sprint-card.is-dragging { transition: none; cursor: grabbing; }
+  .sprint-card.is-swipe-right { border-color: var(--ok-border); }
+  .sprint-card.is-swipe-left { border-color: var(--warn-border); }
+  .sprint-stamp {
+    position: absolute; inset-block-start: 0.85rem; inset-inline-end: 0.85rem;
+    padding: 0.25rem 0.72rem; border-radius: 999px; font-size: 0.82rem; font-weight: 900;
+    pointer-events: none; opacity: 0; transition: opacity 0.12s ease;
+  }
+  .sprint-card.is-swipe-right .sprint-stamp { opacity: 1; background: var(--ok-bg); color: var(--ok); border: 1.5px solid var(--ok-border); }
+  .sprint-card.is-swipe-left .sprint-stamp { opacity: 1; background: var(--warn-bg); color: var(--warn); border: 1.5px solid var(--warn-border); }
+  .sprint-title-row { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; flex-wrap: wrap; }
+  .sprint-word { margin: 0; font-size: clamp(1.38rem, 1.2rem + 0.7vw, 1.75rem); font-weight: 800; line-height: 1.2; }
+  .sprint-flip-btn {
+    inline-size: 100%; min-block-size: 112px; padding: 1.15rem; border-radius: var(--radius-md);
+    border: 2px dashed var(--brand); background: var(--brand-bg); color: var(--brand);
+    font-weight: 800; font-size: 1rem; display: grid; place-items: center; text-align: center;
+  }
+  .sprint-answer { display: flex; flex-direction: column; gap: 0.7rem; }
+  .sprint-actions { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.55rem; }
+  .sprint-act-btn {
+    min-block-size: 46px; padding: 0.62rem 0.9rem; border-radius: 12px;
+    border: 1.5px solid var(--border-strong); background: var(--bg-elev); color: var(--text);
+    font-weight: 800; font-size: 0.95rem;
+  }
+  .sprint-act-btn.is-revise { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+  .sprint-act-btn.is-mastered { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+  .sprint-hint { margin: 0; text-align: center; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); }
+  @media (pointer: coarse) { .quiz-mode-btn, .sprint-act-btn, .btn-challenge { min-block-size: 44px; } }
+  @media (prefers-reduced-motion: reduce) { .sprint-card, .sprint-bar > span { transition: none; } }
 
   /* DIALOGS */
   dialog { padding: 0; border: 1.5px solid var(--border-strong); border-radius: var(--radius-lg); background: var(--bg-elev); color: var(--text); max-width: min(94vw, 720px); inline-size: 100%; max-height: 92vh; box-shadow: 0 24px 64px rgba(0,0,0,0.42); overflow: auto; }
@@ -672,7 +723,7 @@ try {
       <button type="button" id="tab-prepositions" data-tab="prepositions" aria-selected="false"><span aria-hidden="true">📌</span> Fixed Preposition <span class="tab-count" id="cnt-prepositions">45</span></button>
       <button type="button" id="tab-phrasal" data-tab="phrasal" aria-selected="false"><span aria-hidden="true">🚀</span> Phrasal Verbs <span class="tab-count" id="cnt-phrasal">45</span></button>
       <button type="button" id="tab-mindmaps" data-tab="mindmaps" aria-selected="false"><span aria-hidden="true">🌌</span> Mind-Maps &amp; Charts</button>
-      <button type="button" id="tab-quiz" data-tab="quiz" aria-selected="false"><span aria-hidden="true">🎯</span> Quick Quiz</button>
+      <button type="button" id="tab-quiz" data-tab="quiz" aria-selected="false"><span aria-hidden="true">🎯</span> Quiz &amp; Sprint</button>
     </div>
 
     <div class="filter-bar" id="sharedFilterBar">
@@ -739,13 +790,18 @@ try {
       <div role="tabpanel" id="panel-quiz" aria-labelledby="tab-quiz" hidden="until-found">
         <div class="panel-inner">
           <div class="quiz-shell">
+            <div class="quiz-mode-bar" id="quizModeBar" role="group" aria-label="Practice mode">
+              <button type="button" class="quiz-mode-btn" data-quiz-mode="classic" aria-pressed="true">🎯 Classic MCQ</button>
+              <button type="button" class="quiz-mode-btn" data-quiz-mode="trap" aria-pressed="false">⚔️ SSC Trap Hunter</button>
+              <button type="button" class="quiz-mode-btn" data-quiz-mode="sprint" aria-pressed="false">⚡ 5-Min Rapid Sprint</button>
+            </div>
             <div class="quiz-controls">
               <label for="quizCategory" class="sr-only">Quiz category</label>
               <select id="quizCategory"><option value="all">🎯 Mix All 4 Categories</option><option value="ows">🧠 One Word Only</option><option value="idioms">🎭 Idioms Only</option><option value="prepositions">📌 Fixed Prep Only</option><option value="phrasal">🚀 Phrasal Verbs Only</option></select>
               <label for="quizPool" class="sr-only">Quiz pool</label>
               <select id="quizPool"><option value="all">All Cards</option><option value="weak">Only Learning / Revise</option><option value="PYQ">Only ★ PYQ</option><option value="Expected">Only ⚡ Expected</option></select>
               <button type="button" class="btn-primary" id="startQuizBtn">▶ New Question</button>
-              <div class="quiz-score" aria-live="polite"><span id="quizScoreText">Score: 0 / 0</span><span id="quizStreakText">🔥 Streak: 0</span></div>
+              <div class="quiz-score" aria-live="polite"><span id="quizScoreText">Score: 0 / 0</span><span id="quizStreakText">🔥 Streak: 0</span><button type="button" class="btn-challenge" id="quizChallengeBtn">🏆 Challenge Dost</button></div>
             </div>
             <div id="quizArena"></div>
           </div>
@@ -7423,8 +7479,8 @@ function getDesiChat(item) {
 function getBattlePair(item) {
   const cleanTerm = item.term.replace(/\s*\(.*?\)/g, "").trim();
   if (item.trap) {
-    const p1 = item.trap.match(/'([^']{3,42})'\s*❌+(?:[^→'!]{0,28})(?:→|Sahi:)\s*'?([^'!.;✅]{3,42})/i);
-    if (p1) return { bad: p1[1].trim(), ok: p1[2].replace(/^[→:\s]+/, "").trim() };
+    const p1 = item.trap.match(/'([^']{3,46})'\s*❌+(?:[^→'!]{0,28})(?:→\s*Sahi:|→|Sahi:)\s*'?([^'!.;✅]{3,46})/i);
+    if (p1) return { bad: p1[1].trim(), ok: p1[2].replace(/^[→:\s]+/, "").replace(/\)$/, "").trim() };
     const p2 = item.trap.match(/'([^']{3,40})'\s*❌+(?:[^!]{0,30})Sirf\s+([^!.;]{3,34})/i);
     if (p2) return { bad: p2[1].trim(), ok: p2[2].trim() };
     const p3 = item.trap.match(/'([^']{3,40})'\s*❌+/);
@@ -7688,7 +7744,52 @@ function renderPhrasalGalaxy(verb) {
 }
 
 /* QUIZ */
-let currentQuizItem = null, quizAnswered = false;
+const TRAP_HUNTER_BANK = [
+  { id: "prep-004", q: "How do toppers ______ intense SSC exam stress?", opts: ["cope up with", "cope with", "cope by", "cope on"], ans: 1, why: "Cope ke saath 'UP' bilkul faaltu trap hai! Always: Cope WITH ✅." },
+  { id: "prep-005", q: "Ravi is two years senior ______ me in this office.", opts: ["than", "from", "to", "with"], ans: 2, why: "'-OR' words (Senior, Junior, Superior, Prior) ke baad hamesha TO aata hai, than ❌!" },
+  { id: "prep-029", q: "Riya is married ______ a famous doctor.", opts: ["with", "by", "to", "from"], ans: 2, why: "Passive me hamesha 'Married TO' aata hai ('with' ❌)! Active me ZERO prep." },
+  { id: "prep-031", q: "Most aspirants prefer mock tests ______ rote learning.", opts: ["than", "over", "to", "against"], ans: 2, why: "2 Nouns/Gerunds me choice ho to 'Prefer X TO Y' pakka hota hai ('than' ❌)!" },
+  { id: "prep-032", q: "Choose the 100% GRAMMAR-CORRECT sentence:", opts: ["The team comprises of 11 players.", "The team consists 11 players.", "The team comprises 11 players.", "The team is consisted of 11 players."], ans: 2, why: "Consist OF leta hai, par Active Comprise bina OF ke chalta hai!" },
+  { id: "prep-038", q: "We have been eagerly ______ the SSC CGL result.", opts: ["awaiting for", "waiting", "awaiting", "await to"], ans: 2, why: "Await = Wait FOR! Isliye 'awaiting for' ❌ — sirf 'awaiting' ✅!" },
+  { id: "prep-039", q: "Please dispose ______ the plastic waste responsibly.", opts: ["off", "of", "away", "from"], ans: 1, why: "Single F wala 'Dispose OF' sahi hota hai ('Dispose OFF' ❌)!" },
+  { id: "prep-040", q: "Spot the 100% ERROR-FREE sentence:", opts: ["Police investigated into the robbery.", "Police are investigating the robbery.", "Police enquired the robbery.", "Police looked the robbery."], ans: 1, why: "Enquire INTO / Look INTO sahi hain, par Investigate apne saath 'INTO' nahi leta!" },
+  { id: "prep-042", q: "A true miser cannot part ______ a single rupee.", opts: ["from", "of", "with", "off"], ans: 2, why: "Cheez/paise se judai = Part WITH 💰 | Insaan se judai = Part FROM 👥!" },
+  { id: "prep-043", q: "Beware ______ pickpockets in crowded metro stations.", opts: ["from", "with", "by", "of"], ans: 3, why: "Hindi 'kutton se' dekh kar FROM ❌ mat lagana — Beware hamesha OF leta hai!" },
+  { id: "prep-045", q: "Excessive stress is injurious ______ mental health.", opts: ["for", "on", "to", "with"], ans: 2, why: "Beneficial / Harm / Injurious / Conducive = hamesha TO (FOR ❌)!" },
+  { id: "prep-033", q: "The strict invigilator prevented him ______ inside.", opts: ["to enter", "from entering", "for entering", "to entering"], ans: 1, why: "Prevent / Prohibit / Debar ke baad hamesha FROM + V-ing aata hai!" },
+  { id: "prep-034", q: "My best friend insisted ______ the chai-samosa bill.", opts: ["to pay", "on paying", "for paying", "in paying"], ans: 1, why: "Insist ON + V-ing ✅ | Persist IN + V-ing ✅ ('to pay' ❌)!" },
+  { id: "prep-036", q: "Every citizen must comply ______ traffic laws.", opts: ["to", "by", "with", "for"], ans: 2, why: "Rule Trio: Abide BY | Adhere TO | Comply WITH!" },
+  { id: "prep-037", q: "Never succumb ______ panic during the exam.", opts: ["from", "with", "against", "to"], ans: 3, why: "Har haar maanne wali verb (Yield / Succumb / Surrender) TO leti hai!" },
+  { id: "prep-012", q: "Let us discuss ______ our next week's target.", opts: ["about", "on", "(No preposition needed)", "over"], ans: 2, why: "Discuss, Describe, Order aur Comprise (Active) bina preposition ke chalte hain!" },
+  { id: "prep-019", q: "You should avail ______ this free revision tool.", opts: ["yourself of", "of", "with", "(No word needed)"], ans: 0, why: "Avail apne saath reflexive pronoun (yourself) + OF dono compulsory leta hai!" },
+  { id: "prep-026", q: "He felt jealous ______ his roommate's selection.", opts: ["from", "with", "at", "of"], ans: 3, why: "Jealous & Envious dono hamesha OF lete hain ('from' ❌)!" },
+  { id: "prep-028", q: "Brave soldiers gladly die ______ their nation.", opts: ["of", "from", "for", "with"], ans: 2, why: "Die OF (bimari), Die FROM (chot/overwork), Die FOR (desh/kaam)!" },
+  { id: "prep-044", q: "Her uncle deals ______ pure dry fruits and spices.", opts: ["with", "in", "at", "on"], ans: 1, why: "Goods/Dhandha = Deal IN 🛒 | Customers/Problems = Deal WITH 🤝!" },
+  { id: "ows-001", q: "SSC Twin Trap: A person who flirts casually (NOT loves humanity) is a:", opts: ["Philanthropist", "Philanderer", "Misanthrope", "Altruist"], ans: 1, why: "Philanthropist = insaaniyat se pyaar 😇; Philanderer = ladkibaaz/flirt 😜!" },
+  { id: "ows-037", q: "Trap Check: Postage STAMPS collector = Philatelist; rare COINS collector = ______:", opts: ["Numismatist", "Lexicographer", "Curator", "Cartographer"], ans: 0, why: "Coins = Numismatist 🪙 | Stamps = Philatelist ✉️!" },
+  { id: "ows-036", q: "Distinguish carefully: Sleep-WALKER = Somnambulist; Sleep-TALKER = ______:", opts: ["Somnambulist", "Somniloquist", "Ambidextrous", "Incorrigible"], ans: 1, why: "AMBUL = walk (Somnambulist); LOQU = bolna (Somniloquist)!" },
+  { id: "ows-045", q: "A cozy job giving HIGH salary for almost ZERO work (NOT Honorary) is:", opts: ["Honorary", "Voluntary", "Sinecure", "Gratis"], ans: 2, why: "Honorary = kaam bina ₹0 salary; Sinecure = kaam ₹0 par full salary 💰!" },
+  { id: "ows-035", q: "Fear of HEIGHTS = Acrophobia; fear of SMALL CLOSED SPACES = ______:", opts: ["Agoraphobia", "Claustrophobia", "Hydrophobia", "Xenophobia"], ans: 1, why: "Claustro (Closed) = lift/band kamre se dar 😰!" },
+  { id: "ows-038", q: "Art of beautiful handwriting = Calligraphy; BAD/messy writing = ______:", opts: ["Cartography", "Typography", "Cacography", "Biography"], ans: 2, why: "CALLI = sundar; CACO = gandi/baddha writing!" },
+  { id: "ows-014", q: "She avoids 25th-floor glass balconies because of:", opts: ["Claustrophobia", "Acrophobia", "Kleptomania", "Agnosticism"], ans: 1, why: "Acro (height/high) + Phobia = oonchai se dar!" },
+  { id: "ows-013", q: "Who says 'I don't know if God exists — no proof either way'?", opts: ["Theist", "Atheist", "Agnostic", "Iconoclast"], ans: 2, why: "Theist = Haan | Atheist = Na | Agnostic = Pata nahi 🤷!" },
+  { id: "pv-005", q: "Choose the 100% CORRECT Phrasal Verb sentence:", opts: ["I suddenly came across with my old friend.", "I came across my old friend near the metro.", "I came across with my old friend.", "I suddenly came across to my old friend."], ans: 1, why: "'Come across' me pehle se hi 'achanak milna' hai — 'suddenly' ya 'with' dono ❌!" },
+  { id: "pv-012", q: "We are looking forward to ______ you after CGL Tier-2!", opts: ["meet", "met", "meeting", "have met"], ans: 2, why: "Look forward TO apne saath hamesha Gerund (V-ing = meeting) leta hai!" },
+  { id: "pv-009", q: "Rain forced them to ______ the match, while firemen ______ the fire:", opts: ["put out / put off", "put off / put out", "call on / call off", "turn up / turn down"], ans: 1, why: "Postpone = Put OFF 📅 | Aag bujhana = Put OUT 🔥💧!" },
+  { id: "pv-016", q: "Never ______ trying, and never ______ to lazy habits!", opts: ["give in / give up", "give up / give in", "back out / back up", "break down / break out"], ans: 1, why: "Quit karna = Give UP | Pressure me jhukna = Give IN!" },
+  { id: "pv-031", q: "He was ______ in Agra, while UPI ______ a huge digital change:", opts: ["brought about / brought up", "brought up / brought about", "turned up / turned down", "put off / put out"], ans: 1, why: "Paalna = Bring UP | Badlav laana = Bring ABOUT!" },
+  { id: "pv-041", q: "Always ______ honest mentors, never ______ beginners:", opts: ["look down upon / look up to", "look up to / look down upon", "look after / look into", "look for / look at"], ans: 1, why: "Look UP TO = dil se izzat 😍 ↔ Look DOWN UPON = neecha dikhana 😒!" },
+  { id: "pv-026", q: "Thieves ______ the shop just as a fire ______ upstairs:", opts: ["broke out / broke into", "broke into / broke out", "broke down / broke up", "gave in / gave up"], ans: 1, why: "Zabardasti ghusna = Break INTO | Aag/yudh/rog failna = Break OUT!" },
+  { id: "idiom-026", q: "Silent topper winning AIR-1 = Dark horse; family troublemaker = ______:", opts: ["A white elephant", "A black sheep", "A dark horse", "Silver spoon"], ans: 1, why: "Dark horse = chhupa winner 🐎; Black sheep = badnaam member 🐑!" },
+  { id: "idiom-031", q: "WORSEN a fight = Add fuel to fire; CALM a fight down = ______:", opts: ["Smell a rat", "Pour oil on troubled waters", "Throw in the towel", "Spill the beans"], ans: 1, why: "Jalti aag me ghee (Add fuel) ↔ Jhagda shant karna (Pour oil on troubled waters)!" },
+  { id: "idiom-033", q: "A stadium costing lakhs to maintain but earning zero profit is:", opts: ["A dark horse", "A white elephant", "A damp squib", "A piece of cake"], ans: 1, why: "Mehnga par bekaar bojh = White elephant 🐘💸!" },
+  { id: "idiom-034", q: "To face a painful task bravely = ______ (NOT 'lose/bite the dust'):", opts: ["Bite the dust", "Bite the bullet", "Kick the bucket", "Sit on the fence"], ans: 1, why: "Bite the bullet = himmat se face karna 💪; Bite the dust = haar/mar jana!" },
+  { id: "idiom-043", q: "The officer turned a deaf ear ______ the students' complaints.", opts: ["on", "for", "to", "with"], ans: 2, why: "Hamesha 'Turn a deaf ear TO something' hota hai!" }
+];
+
+let currentQuizItem = null, quizAnswered = false, quizMode = "classic";
+let sprintState = { deck: [], index: 0, flipped: false, yaad: 0, revise: 0 };
+
 function getQuizPool() {
   const cat = document.getElementById("quizCategory").value;
   const pt = document.getElementById("quizPool").value;
@@ -7698,7 +7799,28 @@ function updateQuizScoreUI() {
   document.getElementById("quizScoreText").textContent = `Score: ${quizStats.correct} / ${quizStats.total}`;
   document.getElementById("quizStreakText").textContent = `🔥 Streak: ${quizStats.streak}`;
 }
+async function shareQuizChallenge() {
+  const all = getAllItems();
+  const mastered = all.filter(it => getItemState(it.id).status === "mastered").length;
+  const msg = `🔥 Maine SSC Visual Vocab Lab me Score ${quizStats.correct}/${quizStats.total} (Streak: ${quizStats.streak} 🔥 | ${mastered}/${all.length} Cards Yaad ✅) maar diya! Himmat hai to mera score tod ke dikha 👇\nhttps://siddhantupadhyay80-tech.github.io/ssc-visual-vocab/`;
+  if (navigator.share) {
+    try { await navigator.share({ title: "SSC Visual Vocab Challenge", text: msg }); return; }
+    catch (err) { if (err && err.name === "AbortError") return; }
+  }
+  try { await navigator.clipboard.writeText(msg); showToast("🏆 Challenge copied! WhatsApp me paste karke dost ko bhejo!"); }
+  catch (_) { window.prompt("Copy challenge for dost:", msg); }
+}
+
+function setQuizMode(mode) {
+  quizMode = mode;
+  document.querySelectorAll("[data-quiz-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.quizMode === mode)));
+  document.getElementById("startQuizBtn").textContent = mode === "sprint" ? "⚡ Restart Sprint" : "▶ New Question";
+  renderNextQuizQuestion();
+}
+
 function renderNextQuizQuestion() {
+  if (quizMode === "trap") { renderTrapHunterQuestion(); return; }
+  if (quizMode === "sprint") { startSprintDeck(); return; }
   const arena = document.getElementById("quizArena"); arena.textContent = ""; quizAnswered = false;
   const pool = getQuizPool();
   if (pool.length < 2) { arena.append(el("div", { className: "empty-state" }, [el("p", { textContent: "Kam se kam 2 cards chahiye!" })])); return; }
@@ -7720,6 +7842,206 @@ function renderNextQuizQuestion() {
     ]),
     optContainer, feedbackBox
   );
+}
+
+function renderTrapHunterQuestion() {
+  const arena = document.getElementById("quizArena"); arena.textContent = ""; quizAnswered = false;
+  const all = getAllItems();
+  const poolIds = new Set(getQuizPool().map(it => it.id));
+  let candidates = TRAP_HUNTER_BANK.filter(q => poolIds.has(q.id));
+  if (!candidates.length) candidates = TRAP_HUNTER_BANK;
+  const qObj = candidates[Math.floor(Math.random() * candidates.length)];
+  const target = all.find(it => it.id === qObj.id) || all[0];
+  currentQuizItem = target;
+  const meta = CAT_META[target.category] || CAT_META.prepositions;
+  const feedbackBox = el("div", { className: "quiz-feedback", hidden: true });
+  const optContainer = el("div", { className: "quiz-options" });
+  qObj.opts.forEach((optText, idx) => {
+    const lbl = `${String.fromCharCode(65 + idx)}. ${optText}`;
+    optContainer.append(el("button", {
+      type: "button",
+      className: "quiz-opt",
+      dataset: { idx: String(idx) },
+      textContent: lbl,
+      onclick: (e) => {
+        if (quizAnswered) return; quizAnswered = true;
+        const ok = idx === qObj.ans; quizStats.total++;
+        const btn = e.currentTarget;
+        if (ok) { quizStats.correct++; quizStats.streak++; btn.classList.add("is-correct"); btn.textContent = "✅ " + btn.textContent; }
+        else {
+          quizStats.streak = 0; btn.classList.add("is-wrong"); btn.textContent = "❌ " + btn.textContent;
+          setItemState(target.id, { status: "revise" });
+          for (const b of optContainer.querySelectorAll("button")) {
+            if (b !== btn && Number(b.dataset.idx) === qObj.ans) { b.classList.add("is-correct"); b.textContent = "✅ " + b.textContent; }
+          }
+        }
+        saveJSON(STORE_KEYS.quiz, quizStats); updateQuizScoreUI();
+        for (const b of optContainer.querySelectorAll("button")) b.disabled = true;
+        feedbackBox.hidden = false;
+        feedbackBox.className = `quiz-feedback ${ok ? "is-ok" : "is-bad"}`;
+        feedbackBox.textContent = "";
+        feedbackBox.append(
+          el("strong", { textContent: ok ? "⚔️ Trap Cracked! Ekdum sahi!" : "💥 Trap me fans gaye! Card → 🔁 Revise me save!" }),
+          el("p", { style: "margin:0.4rem 0 0", textContent: qObj.why }),
+          el("div", { className: "btn-row", style: "margin-top:0.75rem" }, [
+            el("button", { type: "button", className: "btn-primary", textContent: "➡ Next Trap", onclick: renderNextQuizQuestion }),
+            el("button", { type: "button", className: "btn-secondary", textContent: "🔍 Full Visual Card", onclick: () => openDetailModal(target) }),
+            el("button", { type: "button", className: "btn-challenge", textContent: "🏆 Challenge Dost", onclick: shareQuizChallenge })
+          ])
+        );
+      }
+    }));
+  });
+  arena.append(
+    el("div", { className: "quiz-prompt-card" }, [
+      el("span", { className: "badge badge-pyq", textContent: `⚔️ SSC Trap Hunter • ${meta.icon} ${meta.label}` }),
+      el("h3", { textContent: qObj.q })
+    ]),
+    optContainer, feedbackBox
+  );
+}
+
+function startSprintDeck() {
+  let pool = getQuizPool();
+  if (!pool.length) pool = getAllItems();
+  const deck = [...pool].sort(() => Math.random() - 0.5).slice(0, 20);
+  sprintState = { deck, index: 0, flipped: false, yaad: 0, revise: 0 };
+  currentQuizItem = deck[0] || null;
+  renderSprintCard();
+}
+
+function commitSprintCard(action) {
+  if (quizMode !== "sprint" || sprintState.index >= sprintState.deck.length) return;
+  const card = sprintState.deck[sprintState.index];
+  if (action === "mastered") { setItemState(card.id, { status: "mastered" }); sprintState.yaad++; }
+  else { setItemState(card.id, { status: "revise" }); sprintState.revise++; }
+  sprintState.index++;
+  sprintState.flipped = false;
+  currentQuizItem = sprintState.deck[sprintState.index] || null;
+  renderSprintCard();
+}
+
+function wireSprintSwipe(cardEl) {
+  let startX = 0, startY = 0, active = false, dx = 0, lockedAxis = null;
+  cardEl.addEventListener("pointerdown", e => {
+    if (e.target.closest("button") || e.button !== 0) return;
+    startX = e.clientX; startY = e.clientY; dx = 0; active = true; lockedAxis = null;
+    cardEl.setPointerCapture(e.pointerId);
+    cardEl.classList.add("is-dragging");
+  });
+  cardEl.addEventListener("pointermove", e => {
+    if (!active) return;
+    const mx = e.clientX - startX, my = e.clientY - startY;
+    if (!lockedAxis && (Math.abs(mx) > 8 || Math.abs(my) > 8)) {
+      lockedAxis = Math.abs(mx) >= Math.abs(my) ? "x" : "y";
+    }
+    if (lockedAxis !== "x") return;
+    dx = mx;
+    cardEl.style.transform = `translateX(${dx}px) rotate(${(dx * 0.03).toFixed(2)}deg)`;
+    cardEl.classList.toggle("is-swipe-right", dx > 32);
+    cardEl.classList.toggle("is-swipe-left", dx < -32);
+  });
+  const endSwipe = () => {
+    if (!active) return;
+    active = false;
+    cardEl.classList.remove("is-dragging");
+    if (dx >= 75) { commitSprintCard("mastered"); return; }
+    if (dx <= -75) { commitSprintCard("revise"); return; }
+    cardEl.style.transform = "";
+    cardEl.classList.remove("is-swipe-right", "is-swipe-left");
+  };
+  cardEl.addEventListener("pointerup", endSwipe);
+  cardEl.addEventListener("pointercancel", endSwipe);
+}
+
+function renderSprintCard() {
+  const arena = document.getElementById("quizArena"); arena.textContent = "";
+  const { deck, index, flipped, yaad, revise } = sprintState;
+  const total = deck.length;
+  if (!total) { arena.append(el("div", { className: "empty-state" }, [el("p", { textContent: "Is filter me koi card nahi hai!" })])); return; }
+
+  const pct = Math.round((index / total) * 100);
+  const wrap = el("div", { className: "sprint-wrap" }, [
+    el("div", { className: "sprint-meta" }, [
+      el("span", { textContent: `⚡ Sprint: ${Math.min(index + 1, total)} / ${total}` }),
+      el("span", { textContent: `✅ ${yaad} Yaad  |  🔁 ${revise} Revise` })
+    ]),
+    el("div", { className: "sprint-bar" }, [el("span", { style: `inline-size:${pct}%` })])
+  ]);
+
+  if (index >= total) {
+    wrap.append(
+      el("div", { className: "quiz-prompt-card" }, [
+        el("span", { className: "badge badge-pyq", textContent: "🏁 Rapid Sprint Complete!" }),
+        el("h3", { textContent: `Wah bhai! ${total} cards me ${yaad} ✅ Yaad aur ${revise} 🔁 Revise mark hue!` }),
+        el("p", { style: "margin:0.5rem 0 0", textContent: "Ab dost ko challenge bhej ke uska score test karo!" }),
+        el("div", { className: "btn-row", style: "margin-top:0.85rem" }, [
+          el("button", { type: "button", className: "btn-primary", textContent: "⚡ Naya 20-Card Sprint", onclick: startSprintDeck }),
+          el("button", { type: "button", className: "btn-challenge", textContent: "🏆 Challenge Dost", onclick: shareQuizChallenge })
+        ])
+      ])
+    );
+    arena.append(wrap);
+    return;
+  }
+
+  const card = deck[index];
+  const meta = CAT_META[card.category] || CAT_META.ows;
+  const chat = getDesiChat(card);
+  const pair = getBattlePair(card);
+  const stampEl = el("span", { className: "sprint-stamp", textContent: "✅ YAAD!" });
+  const cardBox = el("article", { className: "sprint-card", "aria-label": `Sprint card ${card.term}` });
+  cardBox.addEventListener("pointermove", () => {
+    stampEl.textContent = cardBox.classList.contains("is-swipe-left") ? "🔁 REVISE" : "✅ YAAD!";
+  });
+
+  const headRow = el("div", { className: "sprint-title-row" }, [
+    el("div", {}, [
+      el("span", { className: `badge ${meta.cls}`, textContent: `${meta.icon} ${meta.label}` }),
+      el("h3", { className: "sprint-word", style: "margin-top:0.4rem", textContent: card.term })
+    ]),
+    el("div", { className: "btn-row" }, [
+      el("button", { type: "button", className: "mini-icon-btn", "aria-label": `Listen ${card.term}`, textContent: "🔊", onclick: () => speakText(card.term.replace(/\(.*?\)/g, "")) }),
+      el("button", { type: "button", className: "mini-icon-btn", "aria-label": `Expand ${card.term}`, textContent: "🔍", onclick: () => openDetailModal(card) })
+    ])
+  ]);
+
+  let bodyEl;
+  if (!flipped) {
+    bodyEl = el("button", {
+      type: "button",
+      className: "sprint-flip-btn",
+      textContent: "👀 Dimag lagao... Phir Tap ya Space dabake Meaning + Trick dekho!",
+      onclick: () => { sprintState.flipped = true; renderSprintCard(); }
+    });
+  } else {
+    bodyEl = el("div", { className: "sprint-answer" }, [
+      el("div", { className: "meaning-box" }, [
+        el("p", { className: "meaning-hindi", textContent: card.hindi }),
+        el("p", { className: "meaning-simple", textContent: card.simple })
+      ]),
+      card.trick ? el("div", { className: "info-block is-trick" }, [el("strong", { textContent: "😂 Desi Trick: " }), card.trick]) : null,
+      el("div", { className: "wa-chat" }, [
+        el("div", { className: "wa-bubble is-q", textContent: chat[0] }),
+        el("div", { className: "wa-bubble is-a", textContent: chat[1] })
+      ]),
+      el("div", { className: "battle-box" }, [
+        el("div", { className: "battle-side is-bad", textContent: `❌ ${pair.bad}` }),
+        el("div", { className: "battle-side is-ok", textContent: `✅ ${pair.ok}` })
+      ])
+    ]);
+  }
+
+  const actionsRow = el("div", { className: "sprint-actions" }, [
+    el("button", { type: "button", className: "sprint-act-btn is-revise", textContent: "⬅ 🔁 Revise", onclick: () => commitSprintCard("revise") }),
+    el("button", { type: "button", className: "sprint-act-btn", textContent: flipped ? "🙈 Hide" : "🔄 Flip", onclick: () => { sprintState.flipped = !sprintState.flipped; renderSprintCard(); } }),
+    el("button", { type: "button", className: "sprint-act-btn is-mastered", textContent: "✅ Yaad! ➡", onclick: () => commitSprintCard("mastered") })
+  ]);
+
+  cardBox.append(stampEl, headRow, bodyEl);
+  wireSprintSwipe(cardBox);
+  wrap.append(cardBox, actionsRow, el("p", { className: "sprint-hint", textContent: "📱 Card ko Left (Revise) / Right (Yaad) swipe karo • 💻 ArrowLeft / Space / ArrowRight use karo!" }));
+  arena.append(wrap);
 }
 function handleQuizAnswer(btn, chosen, target, box, fb) {
   if (quizAnswered) return; quizAnswered = true;
@@ -7872,9 +8194,20 @@ document.getElementById("recallToggleBtn").addEventListener("click", e => { uiSt
 document.querySelectorAll("#verbSwitcher button").forEach(b => b.addEventListener("click", () => { document.querySelectorAll("#verbSwitcher button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); renderPhrasalGalaxy(b.dataset.verb); }));
 document.getElementById("openSettingsBtn").addEventListener("click", () => settingsDialog.showModal());
 document.getElementById("dlgCopyPromptBtn").addEventListener("click", copyUpdatePrompt);
+document.querySelectorAll("[data-quiz-mode]").forEach(b => b.addEventListener("click", () => setQuizMode(b.dataset.quizMode)));
+document.getElementById("quizChallengeBtn").addEventListener("click", shareQuizChallenge);
 document.getElementById("startQuizBtn").addEventListener("click", renderNextQuizQuestion);
 document.getElementById("quizCategory").addEventListener("change", renderNextQuizQuestion);
 document.getElementById("quizPool").addEventListener("change", renderNextQuizQuestion);
+document.addEventListener("keydown", e => {
+  if (uiState.activeTab !== "quiz" || quizMode !== "sprint" || detailDialog.open || settingsDialog.open) return;
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+  if (e.key === "ArrowLeft") { e.preventDefault(); commitSprintCard("revise"); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); commitSprintCard("mastered"); }
+  else if (e.key === " " && sprintState.index < sprintState.deck.length && !e.target.closest("button")) {
+    e.preventDefault(); sprintState.flipped = !sprintState.flipped; renderSprintCard();
+  }
+});
 
 document.getElementById("addWordForm").addEventListener("submit", e => {
   e.preventDefault();
