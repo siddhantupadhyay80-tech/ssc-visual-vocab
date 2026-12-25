@@ -203,15 +203,6 @@ try {
   .bar-pv { background: linear-gradient(90deg, #e11d48, #fb7185); }
   .bar-ok { background: linear-gradient(90deg, #16a34a, #4ade80); }
 
-  .update-banner {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.85rem 1.2rem;
-    padding: 0.95rem 1.2rem; border-radius: var(--radius-md);
-    background: linear-gradient(135deg, var(--brand-bg), var(--bg-elev));
-    border: 1.5px solid var(--ows-border); box-shadow: var(--shadow-sm); margin-block-end: 1.25rem;
-  }
-  .update-banner p { margin: 0; font-size: 0.96rem; max-width: 72ch; }
-  .update-banner-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
-
   .btn-primary {
     background: linear-gradient(135deg, #4338ca, #6366f1); color: #fff;
     border: 1.5px solid transparent; border-radius: 999px; padding: 0.55rem 1.12rem;
@@ -649,7 +640,7 @@ try {
       <div class="brand-mark" aria-hidden="true">🧠</div>
       <div>
         <h1>SSC Visual Vocab Lab</h1>
-        <p class="brand-sub" id="versionLabel">Day 1 + Day 2 • 120 Dual-Visual Cards (15×4 per day)</p>
+        <p class="brand-sub" id="versionLabel">Day 1 + Day 2 • SSC Visual Edition • 120 Cards</p>
       </div>
     </div>
     <div class="header-search">
@@ -672,14 +663,6 @@ try {
     <article class="stat-tile"><div class="stat-top"><span>📌 Fixed Prep</span><span id="statPrep">0/30</span></div><div class="stat-value" id="statPrepPct">0%</div><div class="mini-bar"><span class="bar-prep" id="barPrep" style="inline-size:0%"></span></div></article>
     <article class="stat-tile"><div class="stat-top"><span>🚀 Phrasal Verbs</span><span id="statPv">0/30</span></div><div class="stat-value" id="statPvPct">0%</div><div class="mini-bar"><span class="bar-pv" id="barPv" style="inline-size:0%"></span></div></article>
     <article class="stat-tile"><div class="stat-top"><span>🔁 Revise Needed</span><span id="statStar">⭐ 0</span></div><div class="stat-value" id="statRevise">0</div><div class="mini-bar"><span class="bar-ok" id="barOverall" style="inline-size:0%"></span></div></article>
-  </section>
-
-  <section class="update-banner" aria-label="Daily update helper">
-    <p id="updateBannerText"><strong>📅 Day 1 + Day 2 (15×4 = 60 cards/day)</strong> — Har card me dono visuals (Picture + Concept Diagram), Desi Chat, SSC Battle aur Smart Revision!</p>
-    <div class="update-banner-actions">
-      <button type="button" class="btn-primary" id="copyPromptBtn">📋 Copy Day 3 Prompt</button>
-      <button type="button" class="btn-secondary" id="openAddWordBtn">➕ Add My Word</button>
-    </div>
   </section>
 
   <div class="tabs-wrapper">
@@ -777,7 +760,7 @@ try {
 </dialog>
 
 <dialog id="settingsDialog" closedby="any" aria-labelledby="settingsTitle">
-  <div class="dlg-header"><h1 id="settingsTitle">⚙️ Settings &amp; Daily Update Hub</h1><form method="dialog"><button type="submit" class="icon-btn" value="close" autofocus>✖ Close</button></form></div>
+  <div class="dlg-header"><h1 id="settingsTitle">⚙️ Settings &amp; Study Tools</h1><form method="dialog"><button type="submit" class="icon-btn" value="close" autofocus>✖ Close</button></form></div>
   <div class="dlg-body">
     <section class="dlg-section"><h2>🔤 Text Size</h2><p>Padhne ke liye apna best size choose kar lo:</p><div class="theme-group" role="group" aria-label="Text size"><button type="button" class="theme-option" data-scale="md" aria-pressed="true">A Normal</button><button type="button" class="theme-option" data-scale="lg" aria-pressed="false">A+ Large</button><button type="button" class="theme-option" data-scale="xl" aria-pressed="false">A++ Extra Big</button></div></section>
     <section class="dlg-section"><h2>🎨 Theme</h2><p>System option phone/laptop setting follow karega.</p><div class="theme-group" role="group" aria-label="Color theme"><button type="button" class="theme-option" data-theme="system" aria-pressed="true">🖥️ System</button><button type="button" class="theme-option" data-theme="light" aria-pressed="false">☀️ Light</button><button type="button" class="theme-option" data-theme="dark" aria-pressed="false">🌙 Dark</button></div></section>
@@ -803,7 +786,7 @@ try {
 
 <script>
 const VOCAB_CONFIG = {
-  "appVersion": "Day 1 + Day 2 (v5 Photo + Diagram All 120)",
+  "appVersion": "Day 1 + Day 2 • SSC Visual Edition",
   "lastUpdated": "2026-12-25",
   "nextDayNumber": 3,
   "perSectionTarget": 15
@@ -5168,14 +5151,7 @@ function updateStatsUI() {
   document.getElementById("statStar").textContent = `⭐ ${totalStar}`;
   document.getElementById("barOverall").style.inlineSize = `${overallPct}%`;
   document.getElementById("dueFilterBtn").textContent = `⏰ Due Today (${dueCount})`;
-  document.getElementById("versionLabel").textContent = `${VOCAB_CONFIG.appVersion} • ${all.length} Cards (15×4 per day)`;
-
-  const banner = document.getElementById("updateBannerText");
-  banner.textContent = "";
-  banner.append(
-    el("strong", { textContent: all.length && totalDone === all.length ? "🎉 WAHOO! Saare cards YAAD! " : `📅 ${VOCAB_CONFIG.appVersion}` }),
-    ` — ${totalDone}/${all.length} Yaad (${overallPct}%) • Har card me Picture + Diagram + Chat + Battle!`
-  );
+  document.getElementById("versionLabel").textContent = `${VOCAB_CONFIG.appVersion} • ${all.length} Cards`;
 }
 
 function populateBatchDropdown() {
@@ -5398,8 +5374,6 @@ document.querySelectorAll("[data-status]").forEach(b => b.addEventListener("clic
 document.getElementById("recallToggleBtn").addEventListener("click", e => { uiState.recallMode=!uiState.recallMode; uiState.revealedIds.clear(); e.currentTarget.setAttribute("aria-pressed",String(uiState.recallMode)); e.currentTarget.textContent=uiState.recallMode?"👁 Show All Meanings":"🙈 Active Recall Mode"; renderAllVocabGrids(); });
 document.querySelectorAll("#verbSwitcher button").forEach(b => b.addEventListener("click", () => { document.querySelectorAll("#verbSwitcher button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); renderPhrasalGalaxy(b.dataset.verb); }));
 document.getElementById("openSettingsBtn").addEventListener("click", () => settingsDialog.showModal());
-document.getElementById("openAddWordBtn").addEventListener("click", () => { settingsDialog.showModal(); settingsDialog.querySelector('[name="term"]').focus(); });
-document.getElementById("copyPromptBtn").addEventListener("click", copyUpdatePrompt);
 document.getElementById("dlgCopyPromptBtn").addEventListener("click", copyUpdatePrompt);
 document.getElementById("startQuizBtn").addEventListener("click", renderNextQuizQuestion);
 document.getElementById("quizCategory").addEventListener("change", renderNextQuizQuestion);
