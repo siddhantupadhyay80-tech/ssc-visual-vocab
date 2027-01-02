@@ -619,6 +619,43 @@ try {
   .btn-row { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
   .btn-danger { background: var(--bad-bg); color: var(--bad); border: 1.5px solid var(--bad-border); border-radius: 999px; padding: 0.5rem 1rem; font-size: 0.9rem; font-weight: 700; }
   .toast { position: fixed; inset-block-end: 1.25rem; inset-inline-start: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 0.65rem 1.25rem; border-radius: 999px; font-size: 0.94rem; font-weight: 700; box-shadow: var(--shadow-md); z-index: 90; pointer-events: none; }
+  .pdf-lib-intro {
+    border-radius: var(--radius-lg); padding: 1.25rem 1.4rem; margin-block-end: 1.15rem;
+    background: linear-gradient(135deg, light-dark(#eef2ff, #1e1b4b), light-dark(#fff7ed, #2b1806));
+    border: 1.5px solid var(--border-strong);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem;
+  }
+  .pdf-lib-intro h2 { margin: 0 0 0.25rem; font-size: 1.25rem; }
+  .pdf-lib-intro p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+  .pdf-lib-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 1.1rem;
+  }
+  .pdf-day-card {
+    background: var(--bg-elev); border: 1.5px solid var(--border); border-radius: var(--radius-lg);
+    padding: 1.25rem; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 0.78rem;
+  }
+  .pdf-day-card.is-free-highlight { border-color: var(--ok-border); }
+  .pdf-day-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.65rem; }
+  .pdf-day-head h3 { margin: 0; font-size: 1.14rem; font-weight: 800; }
+  .pdf-badge-free {
+    background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border);
+    border-radius: 999px; padding: 0.22rem 0.7rem; font-size: 0.78rem; font-weight: 800; white-space: nowrap;
+  }
+  .pdf-meta-list {
+    margin: 0; padding-inline-start: 1.15rem; color: var(--text-muted); font-size: 0.9rem;
+    display: flex; flex-direction: column; gap: 0.28rem;
+  }
+  .pdf-btn-stack { display: flex; flex-direction: column; gap: 0.5rem; margin-block-start: auto; padding-block-start: 0.35rem; }
+  .pdf-btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-start: auto; padding-block-start: 0.35rem; }
+  .pdf-dl-link {
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+    text-align: center;
+  }
+  .pdf-btn-row .pdf-dl-link { flex: 1 1 190px; }
+  .pdf-view-link {
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+    text-align: center; flex: 0 0 auto;
+  }
 
   @media print {
     .site-header, .filter-bar, .card-foot, .update-banner, .tablist, .reveal-wrap, .term-tools { display: none !important; }
@@ -724,6 +761,7 @@ try {
       <button type="button" id="tab-phrasal" data-tab="phrasal" aria-selected="false"><span aria-hidden="true">🚀</span> Phrasal Verbs <span class="tab-count" id="cnt-phrasal">75</span></button>
       <button type="button" id="tab-mindmaps" data-tab="mindmaps" aria-selected="false"><span aria-hidden="true">🌌</span> Mind-Maps &amp; Charts</button>
       <button type="button" id="tab-quiz" data-tab="quiz" aria-selected="false"><span aria-hidden="true">🎯</span> Quiz &amp; Sprint</button>
+      <button type="button" id="tab-pdfs" data-tab="pdfs" aria-selected="false"><span aria-hidden="true">📄</span> Printable PDFs <span class="tab-count" id="cnt-pdfs">10</span></button>
     </div>
 
     <div class="filter-bar" id="sharedFilterBar">
@@ -823,6 +861,170 @@ try {
           </div>
         </div>
       </div>
+      <!-- PRIVATE_PDF_PANEL_START -->
+      <div role="tabpanel" id="panel-pdfs" aria-labelledby="tab-pdfs" hidden="until-found">
+        <div class="panel-inner">
+          <section class="pdf-lib-intro">
+            <div>
+              <h2>📄 Complete Day-Wise Printable PDFs (Day 1–10 • 600 Cards Unlocked)</h2>
+              <p>Har PDF me <strong>Cartoon SVG Diagrams + Step-by-Step Flowcharts + Desi Tricks + SSC Traps + Examples</strong> colourful A4 layout me hain — phone par padho ya print nikalo!</p>
+            </div>
+            <span class="pdf-badge-free">🎁 All Days Unlocked Free</span>
+          </section>
+          <div class="pdf-lib-grid" id="privatePdfGrid">
+            <article class="pdf-day-card is-free-highlight">
+              <div class="pdf-day-head">
+                <div><h3>📅 Day 1: Core Super-Repeated</h3><div style="font-size:0.86rem;color:var(--text-muted);font-weight:700;">60 Visual Cards • Full Edition</div></div>
+                <span class="pdf-badge-free">✅ COMPLETE (60 Cards)</span>
+              </div>
+              <ul class="pdf-meta-list">
+                <li>15 One Word + 15 Idioms + 15 Fixed Prep + 15 Phrasal Verbs</li>
+                <li>Har card par Visual Scene + Concept Flowchart + Hindi Story</li>
+              </ul>
+              <div class="pdf-btn-row">
+                <a class="btn-primary pdf-dl-link" href="pdfs/SSC-Visual-Vocab-Day-1-Complete.pdf" download="SSC-Visual-Vocab-Day-1-Complete.pdf">📥 Download Day 1 PDF</a>
+                <a class="btn-secondary pdf-view-link" href="pdfs/SSC-Visual-Vocab-Day-1-Complete.pdf" target="_blank" rel="noopener">👁️ View</a>
+              </div>
+            </article>
+
+            <article class="pdf-day-card is-free-highlight">
+              <div class="pdf-day-head">
+                <div><h3>📅 Day 2: High-Yield + Twins</h3><div style="font-size:0.86rem;color:var(--text-muted);font-weight:700;">60 Visual Cards • Full Edition</div></div>
+                <span class="pdf-badge-free">✅ COMPLETE (60 Cards)</span>
+              </div>
+              <ul class="pdf-meta-list">
+                <li>Confusing Phobia/Mania pairs + super-repeated Idioms &amp; Prep</li>
+                <li>Complete A4 printable batch with zero cards locked</li>
+              </ul>
+              <div class="pdf-btn-row">
+                <a class="btn-primary pdf-dl-link" href="pdfs/SSC-Visual-Vocab-Day-2-Complete.pdf" download="SSC-Visual-Vocab-Day-2-Complete.pdf">📥 Download Day 2 PDF</a>
+                <a class="btn-secondary pdf-view-link" href="pdfs/SSC-Visual-Vocab-Day-2-Complete.pdf" target="_blank" rel="noopener">👁️ View</a>
+              </div>
+            </article>
+
+            <article class="pdf-day-card is-free-highlight">
+              <div class="pdf-day-head">
+                <div><h3>📅 Day 3: PYQ Traps &amp; Twins</h3><div style="font-size:0.86rem;color:var(--text-muted);font-weight:700;">60 Visual Cards • Full Edition</div></div>
+                <span class="pdf-badge-free">✅ COMPLETE (60 Cards)</span>
+              </div>
+              <ul class="pdf-meta-list">
+                <li>High-Yield SSC traps, Bring/Take phrasal verbs &amp; battles</li>
+                <li>Complete A4 printable batch with zero cards locked</li>
+              </ul>
+              <div class="pdf-btn-row">
+                <a class="btn-primary pdf-dl-link" href="pdfs/SSC-Visual-Vocab-Day-3-Complete.pdf" download="SSC-Visual-Vocab-Day-3-Complete.pdf">📥 Download Day 3 PDF</a>
+                <a class="btn-secondary pdf-view-link" href="pdfs/SSC-Visual-Vocab-Day-3-Complete.pdf" target="_blank" rel="noopener">👁️ View</a>
+              </div>
+            </article>
+
+            <article class="pdf-day-card is-free-highlight">
+              <div class="pdf-day-head">
+                <div><h3>📅 Day 4: Twins, Drama &amp; GET/GO Verbs</h3><div style="font-size:0.86rem;color:var(--text-muted);font-weight:700;">60 Visual Cards • Full Edition</div></div>
+                <span class="pdf-badge-free">✅ COMPLETE (60 Cards)</span>
+              </div>
+              <ul class="pdf-meta-list">
+                <li>Philanderer/Sinecure, Confide/Cure/Known TO &amp; GET/GO verbs</li>
+                <li>Complete A4 printable batch with zero cards locked</li>
+              </ul>
+              <div class="pdf-btn-row">
+                <a class="btn-primary pdf-dl-link" href="pdfs/SSC-Visual-Vocab-Day-4-Complete.pdf" download="SSC-Visual-Vocab-Day-4-Complete.pdf">📥 Download Day 4 PDF</a>
+                <a class="btn-secondary pdf-view-link" href="pdfs/SSC-Visual-Vocab-Day-4-Complete.pdf" target="_blank" rel="noopener">👁️ View</a>
+              </div>
+            </article>
+
+            <article class="pdf-day-card is-free-highlight">
+              <div class="pdf-day-head">
+                <div><h3>📅 Day 5: Super PYQ &amp; Root Twins</h3><div style="font-size:0.86rem;color:var(--text-muted);font-weight:700;">60 Visual Cards • Full Edition</div></div>
+                <span class="pdf-badge-free">✅ COMPLETE (60 Cards)</span>
+              </div>
+              <ul class="pdf-meta-list">
+                <li>Atheist/Misogamist/Omnivorous, Break a leg &amp; MAKE/FALL verbs</li>
+                <li>Complete A4 printable batch with zero cards locked</li>
+              </ul>
+              <div class="pdf-btn-row">
+                <a class="btn-primary pdf-dl-link" href="pdfs/SSC-Visual-Vocab-Day-5-Complete.pdf" download="SSC-Visual-Vocab-Day-5-Complete.pdf">📥 Download Day 5 PDF</a>
+                <a class="btn-secondary pdf-view-link" href="pdfs/SSC-Visual-Vocab-Day-5-Complete.pdf" target="_blank" rel="noopener">👁️ View</a>
+              </div>
+            </article>
+
+            <article class="pdf-day-card is-free-highlight">
+              <div class="pdf-day-head">
+                <div><h3>📅 Day 6: Pragmatic OWS &amp; HOLD/KEEP/LAY</h3><div style="font-size:0.86rem;color:var(--text-muted);font-weight:700;">60 Visual Cards • Full Edition</div></div>
+                <span class="pdf-badge-free">✅ COMPLETE (60 Cards)</span>
+              </div>
+              <ul class="pdf-meta-list">
+                <li>Pragmatic/Cacophony/Meticulous, Access TO vs Ø &amp; HOLD/KEEP/LAY</li>
+                <li>Complete A4 printable batch with zero cards locked</li>
+              </ul>
+              <div class="pdf-btn-row">
+                <a class="btn-primary pdf-dl-link" href="pdfs/SSC-Visual-Vocab-Day-6-Complete.pdf" download="SSC-Visual-Vocab-Day-6-Complete.pdf">📥 Download Day 6 PDF</a>
+                <a class="btn-secondary pdf-view-link" href="pdfs/SSC-Visual-Vocab-Day-6-Complete.pdf" target="_blank" rel="noopener">👁️ View</a>
+              </div>
+            </article>
+
+            <article class="pdf-day-card is-free-highlight">
+              <div class="pdf-day-head">
+                <div><h3>📅 Day 7: Loquacious/Gordian &amp; RUN/SET</h3><div style="font-size:0.86rem;color:var(--text-muted);font-weight:700;">60 Visual Cards • Full Edition</div></div>
+                <span class="pdf-badge-free">✅ COMPLETE (60 Cards)</span>
+              </div>
+              <ul class="pdf-meta-list">
+                <li>Loquacious/Reticent, Gordian Knot/Achilles' heel, Consist IN/OF &amp; RUN/SET</li>
+                <li>Complete A4 printable batch with zero cards locked</li>
+              </ul>
+              <div class="pdf-btn-row">
+                <a class="btn-primary pdf-dl-link" href="pdfs/SSC-Visual-Vocab-Day-7-Complete.pdf" download="SSC-Visual-Vocab-Day-7-Complete.pdf">📥 Download Day 7 PDF</a>
+                <a class="btn-secondary pdf-view-link" href="pdfs/SSC-Visual-Vocab-Day-7-Complete.pdf" target="_blank" rel="noopener">👁️ View</a>
+              </div>
+            </article>
+
+            <article class="pdf-day-card is-free-highlight">
+              <div class="pdf-day-head">
+                <div><h3>📅 Day 8: Panegyric/Damocles &amp; PULL/PICK</h3><div style="font-size:0.86rem;color:var(--text-muted);font-weight:700;">60 Visual Cards • Full Edition</div></div>
+                <span class="pdf-badge-free">✅ COMPLETE (60 Cards)</span>
+              </div>
+              <ul class="pdf-meta-list">
+                <li>Panegyric/Zenith, Sword of Damocles/Under a cloud, Enamoured OF &amp; PULL/PICK</li>
+                <li>Complete A4 printable batch with zero cards locked</li>
+              </ul>
+              <div class="pdf-btn-row">
+                <a class="btn-primary pdf-dl-link" href="pdfs/SSC-Visual-Vocab-Day-8-Complete.pdf" download="SSC-Visual-Vocab-Day-8-Complete.pdf">📥 Download Day 8 PDF</a>
+                <a class="btn-secondary pdf-view-link" href="pdfs/SSC-Visual-Vocab-Day-8-Complete.pdf" target="_blank" rel="noopener">👁️ View</a>
+              </div>
+            </article>
+
+            <article class="pdf-day-card is-free-highlight">
+              <div class="pdf-day-head">
+                <div><h3>📅 Day 9: Epitome/Pandora &amp; DRAW/PAY</h3><div style="font-size:0.86rem;color:var(--text-muted);font-weight:700;">60 Visual Cards • Full Edition</div></div>
+                <span class="pdf-badge-free">✅ COMPLETE (60 Cards)</span>
+              </div>
+              <ul class="pdf-meta-list">
+                <li>Epitome/Psephologist, Swan Song/Pandora's Box, Incumbent ON &amp; DRAW/PAY</li>
+                <li>Complete A4 printable batch with zero cards locked</li>
+              </ul>
+              <div class="pdf-btn-row">
+                <a class="btn-primary pdf-dl-link" href="pdfs/SSC-Visual-Vocab-Day-9-Complete.pdf" download="SSC-Visual-Vocab-Day-9-Complete.pdf">📥 Download Day 9 PDF</a>
+                <a class="btn-secondary pdf-view-link" href="pdfs/SSC-Visual-Vocab-Day-9-Complete.pdf" target="_blank" rel="noopener">👁️ View</a>
+              </div>
+            </article>
+
+            <article class="pdf-day-card is-free-highlight">
+              <div class="pdf-day-head">
+                <div><h3>📅 Day 10: Bona Fide/Scylla &amp; THROW/COUNT</h3><div style="font-size:0.86rem;color:var(--text-muted);font-weight:700;">60 Visual Cards • Full Edition</div></div>
+                <span class="pdf-badge-free">✅ COMPLETE (60 Cards)</span>
+              </div>
+              <ul class="pdf-meta-list">
+                <li>Alacrity/Venerate, Acid Test/Between Scylla &amp; Charybdis, Indebted TO..FOR &amp; THROW/COUNT</li>
+                <li>Complete A4 printable batch with zero cards locked</li>
+              </ul>
+              <div class="pdf-btn-row">
+                <a class="btn-primary pdf-dl-link" href="pdfs/SSC-Visual-Vocab-Day-10-Complete.pdf" download="SSC-Visual-Vocab-Day-10-Complete.pdf">📥 Download Day 10 PDF</a>
+                <a class="btn-secondary pdf-view-link" href="pdfs/SSC-Visual-Vocab-Day-10-Complete.pdf" target="_blank" rel="noopener">👁️ View</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+      <!-- PRIVATE_PDF_PANEL_END -->
     </div>
   </div>
 </main>
@@ -15495,7 +15697,7 @@ function selectTab(tabBtn, { focus = false } = {}) {
   const target = tabBtn.dataset.tab; uiState.activeTab = target;
   tabButtons.forEach(b => { const a = b === tabBtn; b.setAttribute("aria-selected", String(a)); b.toggleAttribute("focusgroupstart", a); });
   tabPanels.forEach(p => { if (p.id === `panel-${target}`) { p.hidden = false; p.setAttribute("tabindex","0"); } else { p.hidden = "until-found"; p.removeAttribute("tabindex"); } });
-  sharedFilterBar.hidden = (target === "mindmaps" || target === "quiz");
+  sharedFilterBar.hidden = (target === "mindmaps" || target === "quiz" || target === "pdfs");
   if (focus) tabBtn.focus();
   tabBtn.scrollIntoView({ block: "nearest", inline: "nearest", container: "nearest" });
   if (target === "quiz" && !currentQuizItem) renderNextQuizQuestion();
